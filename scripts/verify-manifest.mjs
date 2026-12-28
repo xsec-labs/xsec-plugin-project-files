@@ -6,11 +6,13 @@ const codexManifest = JSON.parse(readFileSync(new URL(".codex-plugin/plugin.json
 const desktop = manifest.extensions?.["com.xsec.desktop"];
 
 if (JSON.stringify(manifest) !== JSON.stringify(codexManifest)) throw new Error("manifest copies differ");
-if (manifest.name !== "io.xsec.project-files" || manifest.version !== "1.0.0") throw new Error("plugin identity is invalid");
+if (manifest.name !== "io.xsec.project-files" || manifest.version !== "1.1.0") throw new Error("plugin identity is invalid");
 if (!desktop?.contributes?.workspaceTools?.["project-file-browser"]) throw new Error("workspace tool is missing");
 if (!desktop?.permissions?.["workspace.project.read"]
   || !desktop?.permissions?.["filesystem.workspace.read"]
-  || !desktop?.permissions?.["workspace.composer.write"]) {
+  || !desktop?.permissions?.["workspace.composer.write"]
+  || !desktop?.permissions?.["mcp.servers.register"]
+  || !desktop?.permissions?.["native.execute"]) {
   throw new Error("required capabilities are missing");
 }
 if (desktop.entrypoints?.frontend !== "./com.xsec.desktop/frontend/index.js") throw new Error("frontend entrypoint is invalid");
